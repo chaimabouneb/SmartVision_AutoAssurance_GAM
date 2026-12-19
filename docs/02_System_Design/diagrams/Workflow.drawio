@@ -1,0 +1,206 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="Workflow" name="Workflow">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageWidth="1200" pageHeight="2164" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Activité — workflow métier, exceptions et routes" style="text;html=0;fontSize=24;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="1100" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="input" value="Dossier + lots actuels / historiques&#10;Scénario / EXIF / PV / réparations&#10;Indemnisation / risque GAMIA si disponible" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0f2f5;strokeColor=#667789;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="119.2" y="108.5" width="401.6" height="76.8" as="geometry" />
+        </mxCell>
+        <mxCell id="ing" value="S01 Valider &amp; snapshot" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#28648b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="201.8" y="256.4" width="236.4" height="52.2" as="geometry" />
+        </mxCell>
+        <mxCell id="fatal" value="FAILED&#10;Erreur globale explicite" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0dd;strokeColor=#aa631e;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="392.7" width="234.9" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="qual" value="S02 Qualité par tâche / région&#10;Dérivés non destructifs" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#28648b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="383.8" y="392.7" width="295.8" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="identity" value="S03 Identité / vues / couverture" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#28648b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="386.7" y="521.8" width="307.4" height="52.2" as="geometry" />
+        </mxCell>
+        <mxCell id="per" value="S04 Perception actuelle et historique&#10;Classes supportées / candidats" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#28648b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="424.4" y="658.0" width="353.8" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="fusion" value="S05 Fusion / carte / conflits" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#28648b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="525.2" y="787.1" width="268.2" height="52.2" as="geometry" />
+        </mxCell>
+        <mxCell id="cmp" value="S06 Référence par région&#10;Identité / chronologie / alignement" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#28648b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="527.4" y="910.3" width="333.5" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="gate" value="Région comparable ?&#10;Correspondance ou absence établie ?" style="rhombus;rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0dd;strokeColor=#aa631e;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="375.1" y="1039.4" width="722.1" height="116.0" as="geometry" />
+        </mxCell>
+        <mxCell id="unknown" value="INDETERMINATE&#10;Constats actuels conservés" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0dd;strokeColor=#aa631e;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="818.1" y="1248.9" width="271.1" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="class" value="S07 Classifier par dommage&#10;NEW / STABLE / AGGRAVATED&#10;IMPROVED / DISAPPEARANCE / REPAIRED" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0dd;strokeColor=#aa631e;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="389.6" y="1239.5" width="391.5" height="76.8" as="geometry" />
+        </mxCell>
+        <mxCell id="history" value="S08 Alertes / recoupement&#10;Corpus autorisé / dates / scénario" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#28648b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="460.6" y="1387.4" width="327.7" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="tri" value="S09 Triage ordonné&#10;Confiance distincte du risque" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0dd;strokeColor=#aa631e;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="481.0" y="1516.4" width="287.1" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="review" value="HUMAN_REVIEW&#10;Blocage / aggravation / incertitude" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0dd;strokeColor=#aa631e;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="794.2" y="1658.5" width="336.4" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="recap" value="RECAPTURE&#10;Vues actuelles à reprendre" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0dd;strokeColor=#aa631e;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="186.6" y="1658.5" width="266.8" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="pre" value="PREVALIDATION_ELIGIBLE&#10;Aucune décision financière" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0dd;strokeColor=#aa631e;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="490.4" y="1658.5" width="268.2" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="report" value="S10 Rapport complet / partiel&#10;JSON, carte, preuves, motifs" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#28648b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="478.8" y="1787.6" width="291.5" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="human" value="S11 Revue expert&#10;Nouvelle version / labels candidats" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8edf5;strokeColor=#43566b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="752.8" y="1929.7" width="334.9" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="si" value="SI / gestionnaire&#10;Instruction autorisée hors MVP" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0f2f5;strokeColor=#667789;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="472.2" y="2071.8" width="301.6" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="fb" value="Training offline&#10;Labels validés" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eaf8;strokeColor=#7453a0;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="839.1" y="2071.8" width="162.4" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="input" target="ing">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" value="Invalid global" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ing" target="fatal">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="204.0" y="343.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="Valid / partial" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="ing" target="qual">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="qual" target="identity">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="Even if unknown; local findings" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="identity" target="per">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="per" target="fusion">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="fusion" target="cmp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="cmp" target="gate">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="No / missing / ambiguous" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gate" target="unknown">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="868.1" y="1190.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="Yes / reliable absence or match" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gate" target="class">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="unknown" target="history">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="class" target="history">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="history" target="tri">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="1 Blocking / 3 uncertain / default" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tri" target="review">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="2 Recoverable current only" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tri" target="recap">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="437.4" y="1609.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e15" value="4 All gates pass" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="tri" target="pre">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e16" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="review" target="report">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e17" value="New snapshot / run" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="recap" target="ing">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="320.0" y="1546.9" />
+              <mxPoint x="320.0" y="420.2" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e18" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="recap" target="report">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e19" value="" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="pre" target="report">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e20" value="Review if needed" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="report" target="human">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e21" value="Structured output" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="report" target="si">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="612.9" y="1929.7" />
+              <mxPoint x="612.9" y="1987.7" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" value="Revised report" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="human" target="si">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" value="Validate annotation separately" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="human" target="fb">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

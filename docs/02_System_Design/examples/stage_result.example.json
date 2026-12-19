@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.2.1",
+  "run_id": "RUN1",
+  "stage_id": "S06",
+  "attempt": 1,
+  "producer_version": "demo",
+  "input_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "input_refs": [
+    "SNAP1"
+  ],
+  "output_refs": [
+    "example-comparison"
+  ],
+  "status": "PARTIAL",
+  "reasons": [
+    "NO_HISTORY"
+  ],
+  "errors": [],
+  "duration_ms": 0
+}

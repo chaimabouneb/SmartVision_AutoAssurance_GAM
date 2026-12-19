@@ -1,0 +1,54 @@
+FULL DATASET AUDIT
+/mnt/data/batch_final
+{
+  "controls": 12,
+  "dossiers": 60,
+  "expected_AGGRAVATED": 6,
+  "expected_DISAPPEARANCE_OBSERVED": 1,
+  "expected_IMPROVED_OBSERVED": 1,
+  "expected_INDETERMINATE": 20,
+  "expected_NEW": 26,
+  "expected_PREEXISTING_STABLE": 14,
+  "expected_REPAIRED": 1,
+  "families": 48,
+  "hidden_component_fixtures": 19,
+  "independent_template_lineages": 1,
+  "inspections": 179,
+  "instance_records": 133,
+  "isolated_corrupt_fixtures": 1,
+  "occluded_instances": 6,
+  "part_views": 1625,
+  "photos": 724,
+  "physical_tracks": 69,
+  "reused_photo_records": 4,
+  "template_variants": 5,
+  "unique_blobs": 721,
+  "unobserved_part_views": 23
+}
+
+AUTOMATED TEST SUITE
+test_batch_validation (test_batch.TestBatch.test_batch_validation) ... ok
+test_catalogue (test_batch.TestBatch.test_catalogue) ... ok
+test_deterministic (test_batch.TestBatch.test_deterministic) ... ok
+test_full_coverage_required (test_batch.TestBatch.test_full_coverage_required) ... ok
+test_no_overwrite (test_batch.TestBatch.test_no_overwrite) ... ok
+test_raw_fault_isolation (test_batch.TestBatch.test_raw_fault_isolation) ... ok
+test_runtime_allowlist (test_batch.TestBatch.test_runtime_allowlist) ... ok
+test_scoped_authorization (test_batch.TestBatch.test_scoped_authorization) ... ok
+test_tampered_bbox (test_batch.TestBatch.test_tampered_bbox) ... ok
+test_tampered_blob (test_batch.TestBatch.test_tampered_blob) ... ok
+test_tampered_split (test_batch.TestBatch.test_tampered_split) ... ok
+test_detects_bbox_tampering_even_if_label_digest_updated (test_pilot.TestPilot.test_detects_bbox_tampering_even_if_label_digest_updated) ... ok
+test_detects_corrupted_blob (test_pilot.TestPilot.test_detects_corrupted_blob) ... ok
+test_deterministic (test_pilot.TestPilot.test_deterministic) ... ok
+test_expected_counts (test_pilot.TestPilot.test_expected_counts) ... ok
+test_export_runtime_allowlist (test_pilot.TestPilot.test_export_runtime_allowlist) ... ok
+test_hidden_truth_not_in_runtime (test_pilot.TestPilot.test_hidden_truth_not_in_runtime) ... ok
+test_no_overwrite (test_pilot.TestPilot.test_no_overwrite) ... ok
+test_schema_rejects_invalid_time (test_pilot.TestPilot.test_schema_rejects_invalid_time) ... ok
+test_schema_rejects_private_field (test_pilot.TestPilot.test_schema_rejects_private_field) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 16.981s
+
+OK

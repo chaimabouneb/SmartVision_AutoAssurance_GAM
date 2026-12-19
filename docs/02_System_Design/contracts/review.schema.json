@@ -1,0 +1,320 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "review",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.2.1"
+    },
+    "base_report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "base_revision": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "operations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "ADD_OBSERVATION"
+              },
+              "observation": {
+                "$ref": "#/$defs/observation"
+              }
+            },
+            "required": [
+              "action",
+              "observation"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "EDIT_OBSERVATION"
+              },
+              "target_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "observation": {
+                "$ref": "#/$defs/observation"
+              }
+            },
+            "required": [
+              "action",
+              "target_id",
+              "observation"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "REMOVE_OBSERVATION"
+              },
+              "target_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "action",
+              "target_id"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "SET_ASSOCIATION"
+              },
+              "previous_state_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "current_state_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "action",
+              "previous_state_ids",
+              "current_state_ids",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "SET_TEMPORAL_STATUS"
+              },
+              "evolution_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "status": {
+                "enum": [
+                  "NEW",
+                  "PREEXISTING_STABLE",
+                  "AGGRAVATED",
+                  "IMPROVED_OBSERVED",
+                  "DISAPPEARANCE_OBSERVED",
+                  "REPAIRED",
+                  "INDETERMINATE"
+                ]
+              },
+              "evidence_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "action",
+              "evolution_id",
+              "status",
+              "evidence_refs"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "REQUEST_ROUTING_REVIEW"
+              },
+              "requested": {
+                "enum": [
+                  "HUMAN_REVIEW",
+                  "RECAPTURE",
+                  "PREVALIDATION_ELIGIBLE"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "action",
+              "requested",
+              "reason"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "const": "CONFIRM"
+              },
+              "target_id": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "action",
+              "target_id"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "base_report_id",
+    "base_revision",
+    "reason",
+    "operations"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "properties": {
+        "observation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "photo_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "part_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "damage_type": {
+          "enum": [
+            "SCRATCH",
+            "DENT",
+            "CRACK",
+            "BREAKAGE",
+            "OTHER",
+            "UNKNOWN"
+          ]
+        },
+        "bbox": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "mask_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "frame_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "anyOf": [
+            {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "severity": {
+          "enum": [
+            "S1",
+            "S2",
+            "S3",
+            "UNKNOWN"
+          ]
+        },
+        "criticality": {
+          "enum": [
+            "LOW",
+            "HIGH",
+            "UNKNOWN"
+          ]
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "observation_id",
+        "photo_id",
+        "part_id",
+        "damage_type",
+        "bbox",
+        "mask_ref",
+        "frame_id",
+        "confidence",
+        "severity",
+        "criticality",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

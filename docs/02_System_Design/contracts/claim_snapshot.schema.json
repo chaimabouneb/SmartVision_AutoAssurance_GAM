@@ -1,0 +1,742 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "claim_snapshot",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.2.1"
+    },
+    "claim_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "vehicle": {
+      "type": "object",
+      "properties": {
+        "vehicle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "vin": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "plate": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "make": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "model": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "color": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "vehicle_id",
+        "vin",
+        "plate",
+        "make",
+        "model",
+        "color"
+      ],
+      "additionalProperties": false
+    },
+    "event": {
+      "$ref": "#/$defs/time"
+    },
+    "declared_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scenario": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "text": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "impact_zone": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "event_kind": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "minLength": 1
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "text",
+            "impact_zone",
+            "event_kind"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "policy_ref": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "current_inspection_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "minItems": 1,
+      "uniqueItems": true
+    },
+    "inspections": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/inspection"
+      }
+    },
+    "repairs": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/repair"
+      }
+    },
+    "compensations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/compensation"
+      }
+    },
+    "historical_reports": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/historical_report"
+      }
+    },
+    "external_risk": {
+      "$ref": "#/$defs/risk"
+    },
+    "source_availability": {
+      "type": "object",
+      "properties": {
+        "history": {
+          "enum": [
+            "AVAILABLE",
+            "PARTIAL",
+            "MISSING",
+            "ERROR"
+          ]
+        },
+        "repair": {
+          "enum": [
+            "AVAILABLE",
+            "PARTIAL",
+            "MISSING",
+            "ERROR"
+          ]
+        },
+        "compensation": {
+          "enum": [
+            "AVAILABLE",
+            "PARTIAL",
+            "MISSING",
+            "ERROR"
+          ]
+        }
+      },
+      "required": [
+        "history",
+        "repair",
+        "compensation"
+      ],
+      "additionalProperties": false
+    },
+    "data_mode": {
+      "const": "SYNTHETIC"
+    }
+  },
+  "required": [
+    "schema_version",
+    "claim_id",
+    "vehicle",
+    "event",
+    "declared_at",
+    "scenario",
+    "policy_ref",
+    "current_inspection_ids",
+    "inspections",
+    "repairs",
+    "compensations",
+    "historical_reports",
+    "external_risk",
+    "source_availability",
+    "data_mode"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "time": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "end": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "trust": {
+          "enum": [
+            "VERIFIED",
+            "DECLARED",
+            "UNTRUSTED",
+            "UNKNOWN"
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "trust",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "photo": {
+      "type": "object",
+      "properties": {
+        "photo_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "blob_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "received_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "capture": {
+          "$ref": "#/$defs/time"
+        },
+        "media_type": {
+          "enum": [
+            "image/jpeg",
+            "image/png"
+          ]
+        },
+        "width": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "height": {
+          "anyOf": [
+            {
+              "type": "integer",
+              "minimum": 0
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "declared_view": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "photo_id",
+        "blob_sha256",
+        "received_at",
+        "capture",
+        "media_type",
+        "width",
+        "height",
+        "declared_view"
+      ],
+      "additionalProperties": false
+    },
+    "inspection": {
+      "type": "object",
+      "properties": {
+        "inspection_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expected_vehicle_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "event_type": {
+          "enum": [
+            "SUBSCRIPTION",
+            "RENEWAL",
+            "PRIOR_CLAIM",
+            "POST_REPAIR",
+            "CURRENT_CLAIM"
+          ]
+        },
+        "capture": {
+          "$ref": "#/$defs/time"
+        },
+        "photos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/photo"
+          }
+        }
+      },
+      "required": [
+        "inspection_id",
+        "expected_vehicle_id",
+        "claim_id",
+        "event_type",
+        "capture",
+        "photos"
+      ],
+      "additionalProperties": false
+    },
+    "repair": {
+      "type": "object",
+      "properties": {
+        "repair_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "part_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "time": {
+          "$ref": "#/$defs/time"
+        },
+        "operation": {
+          "enum": [
+            "REPAIR",
+            "REPLACE",
+            "UNKNOWN"
+          ]
+        },
+        "verified": {
+          "type": "boolean"
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "repair_id",
+        "part_id",
+        "time",
+        "operation",
+        "verified",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    },
+    "compensation": {
+      "type": "object",
+      "properties": {
+        "compensation_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "part_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "damage_ref": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "link_status": {
+          "enum": [
+            "VERIFIED",
+            "CANDIDATE",
+            "UNKNOWN"
+          ]
+        },
+        "time": {
+          "$ref": "#/$defs/time"
+        },
+        "state": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "compensation_id",
+        "claim_id",
+        "part_id",
+        "damage_ref",
+        "link_status",
+        "time",
+        "state",
+        "evidence_refs"
+      ],
+      "additionalProperties": false
+    },
+    "risk": {
+      "type": "object",
+      "properties": {
+        "availability": {
+          "enum": [
+            "AVAILABLE",
+            "MISSING",
+            "INVALID",
+            "STALE"
+          ]
+        },
+        "source": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "version": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "issued_at": {
+          "anyOf": [
+            {
+              "type": "string",
+              "format": "date-time"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "score": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scale_min": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "scale_max": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "indicators": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "availability",
+        "source",
+        "version",
+        "issued_at",
+        "score",
+        "scale_min",
+        "scale_max",
+        "indicators"
+      ],
+      "additionalProperties": false
+    },
+    "historical_report": {
+      "type": "object",
+      "properties": {
+        "report_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inspection_id": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "validation": {
+          "enum": [
+            "CANDIDATE",
+            "VALIDATED",
+            "REJECTED"
+          ]
+        },
+        "observations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "part_id": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "damage_type": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source_excerpt": {
+                "type": "string",
+                "minLength": 1
+              },
+              "recommended_operation": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "performed_operation": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              }
+            },
+            "required": [
+              "part_id",
+              "damage_type",
+              "source_excerpt",
+              "recommended_operation",
+              "performed_operation"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "report_id",
+        "source_ref",
+        "claim_id",
+        "inspection_id",
+        "validation",
+        "observations"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

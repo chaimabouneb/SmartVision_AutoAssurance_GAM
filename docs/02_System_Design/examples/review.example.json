@@ -1,0 +1,12 @@
+{
+  "schema_version": "0.2.1",
+  "base_report_id": "R1",
+  "base_revision": 1,
+  "reason": "Example expert correction",
+  "operations": [
+    {
+      "action": "REMOVE_OBSERVATION",
+      "target_id": "O1"
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="C4_Container" name="C4_Container">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageWidth="1270" pageHeight="1091" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="C2 — conteneurs | un déploiement local" style="text;html=0;fontSize=24;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="1170" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="user" value="Gestionnaire / expert / fraude&#10;Navigateur local" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8edf5;strokeColor=#43566b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="603.5" y="108.5" width="291.5" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="gam" value="Adaptateur SI simulé&#10;JSON / CSV" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0f2f5;strokeColor=#667789;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="931.9" y="108.5" width="217.5" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="web" value="Web + API&#10;FastAPI / HTML&#10;Validation / ACL / revue" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#28648b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="776.0" y="250.6" width="236.4" height="76.8" as="geometry" />
+        </mxCell>
+        <mxCell id="worker" value="Worker CLI&#10;Python + CV/ML&#10;DAG / checkpoints" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#28648b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="596.2" y="837.9" width="192.8" height="76.8" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="SQLite WAL local&#10;Snapshots / queue / rapports / audit" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f4ed;strokeColor=#39765b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="562.1" y="411.5" width="345.1" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="blobs" value="Private blob store&#10;Originaux / dérivés / exports" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f4ed;strokeColor=#39765b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="757.2" y="998.8" width="279.9" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="train" value="Training CLI offline&#10;Générateur / train / eval" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eaf8;strokeColor=#7453a0;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="330.9" y="553.6" width="245.0" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="gt" value="Dataset privé&#10;Labels et split gelé" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f4ed;strokeColor=#39765b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="382.3" y="695.7" width="197.2" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="registry" value="Registry local&#10;Candidats / versions approuvées" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f4ed;strokeColor=#39765b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="695.7" width="316.1" height="58.0" as="geometry" />
+        </mxCell>
+        <mxCell id="approver" value="Expert / ML approver" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8edf5;strokeColor=#43566b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="61.9" y="556.5" width="217.5" height="52.2" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="HTTP localhost" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="user" target="web">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" value="Dossier / contexte" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="gam" target="web">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="Transactions / queue" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="web" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="Uploads / preuves ACL" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="web" target="blobs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1052.2" y="439.1" />
+              <mxPoint x="1052.2" y="439.1" />
+              <mxPoint x="1001.5" y="964.0" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="Heartbeat / checkpoints" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="worker" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="808.6" y="660.9" />
+              <mxPoint x="808.6" y="646.4" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="Read originals / write results" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="worker" target="blobs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="Claim durable / snapshot" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="db" target="worker">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="641.9" y="646.4" />
+              <mxPoint x="641.9" y="660.9" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="Labels validés seulement" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="db" target="train">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="451.9" y="504.3" />
+              <mxPoint x="451.9" y="518.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="Manifestes / labels" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="train" target="gt">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="Artefact candidat" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="train" target="registry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="Profil approuvé piné" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="registry" target="worker">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="Gate / activation" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="approver" target="registry">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="169.2" y="646.4" />
+              <mxPoint x="169.2" y="660.9" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,135 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" version="24.7.17">
+  <diagram id="Sequence" name="Sequence">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" page="1" pageWidth="1605" pageHeight="543" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Runtime — sequence logique (numéros = ordre)" style="text;html=0;fontSize=24;fontStyle=1;align=left;verticalAlign=middle;" vertex="1" parent="1">
+          <mxGeometry x="30" y="10" width="1505" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="u" value="Utilisateur autorisé" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8edf5;strokeColor=#43566b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="30.0" y="166.5" width="200.1" height="52.2" as="geometry" />
+        </mxCell>
+        <mxCell id="api" value="Web / API" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#28648b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="472.2" y="166.5" width="118.9" height="52.2" as="geometry" />
+        </mxCell>
+        <mxCell id="db" value="SQLite / blob store" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8f4ed;strokeColor=#39765b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="903.6" y="282.5" width="194.3" height="52.2" as="geometry" />
+        </mxCell>
+        <mxCell id="w" value="Worker" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e4f1fa;strokeColor=#28648b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="482.4" y="398.5" width="98.6" height="52.2" as="geometry" />
+        </mxCell>
+        <mxCell id="domain" value="DAG / domain engine" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#fff0dd;strokeColor=#aa631e;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="891.3" y="456.5" width="218.9" height="52.2" as="geometry" />
+        </mxCell>
+        <mxCell id="expert" value="Expert" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#e8edf5;strokeColor=#43566b;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="954.4" y="108.5" width="92.8" height="52.2" as="geometry" />
+        </mxCell>
+        <mxCell id="train" value="Offline registry" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#f0eaf8;strokeColor=#7453a0;fontColor=#172B42;fontSize=15;spacing=8;verticalAlign=middle;align=center;" vertex="1" parent="1">
+          <mxGeometry x="1372.7" y="282.5" width="162.4" height="52.2" as="geometry" />
+        </mxCell>
+        <mxCell id="e0" value="1. Upload / snapshot / run" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="u" target="api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="264.9" y="147.6" />
+              <mxPoint x="437.4" y="147.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e1" value="8. Poll / report" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="u" target="api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e2" value="3. 202 run_id" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api" target="u">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="437.4" y="221.6" />
+              <mxPoint x="264.9" y="221.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e3" value="9. Complete or partial" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api" target="u">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="437.4" y="244.8" />
+              <mxPoint x="264.9" y="244.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e4" value="2. Validate + commit job" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="856.5" y="263.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e5" value="11. CAS + new version + audit" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="625.9" y="279.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="12. Result / 409 conflict" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="api" target="expert">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="625.9" y="147.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="13. Validated labels" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="db" target="train">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e8" value="4. Claim lease / pin" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="w" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="625.9" y="379.6" />
+              <mxPoint x="856.5" y="337.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e9" value="7. Checkpoint / heartbeat / publish" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="w" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="856.5" y="395.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" value="5. Run stages" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="w" target="domain">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="625.9" y="453.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e11" value="6. Results / errors" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="domain" target="w">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="856.5" y="492.8" />
+              <mxPoint x="625.9" y="492.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e12" value="10. Review base revision" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="expert" target="api">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="856.5" y="163.6" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e13" value="14. Approve / activate profile" style="edgeStyle=none;rounded=0;html=0;endArrow=block;endFill=1;strokeColor=#687789;fontSize=11;labelBackgroundColor=#ffffff;" edge="1" parent="1" source="train" target="db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1337.9" y="331.8" />
+              <mxPoint x="1145.0" y="331.8" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

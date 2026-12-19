@@ -1,0 +1,14 @@
+test_detects_bbox_tampering_even_if_label_digest_updated (test_pilot.TestPilot.test_detects_bbox_tampering_even_if_label_digest_updated) ... ok
+test_detects_corrupted_blob (test_pilot.TestPilot.test_detects_corrupted_blob) ... ok
+test_deterministic (test_pilot.TestPilot.test_deterministic) ... ok
+test_expected_counts (test_pilot.TestPilot.test_expected_counts) ... ok
+test_export_runtime_allowlist (test_pilot.TestPilot.test_export_runtime_allowlist) ... ok
+test_hidden_truth_not_in_runtime (test_pilot.TestPilot.test_hidden_truth_not_in_runtime) ... ok
+test_no_overwrite (test_pilot.TestPilot.test_no_overwrite) ... ok
+test_schema_rejects_invalid_time (test_pilot.TestPilot.test_schema_rejects_invalid_time) ... ok
+test_schema_rejects_private_field (test_pilot.TestPilot.test_schema_rejects_private_field) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 7.197s
+
+OK

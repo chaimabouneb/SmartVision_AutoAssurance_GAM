@@ -1,0 +1,102 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "dataset_manifest",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.2.1"
+    },
+    "dataset_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "generator_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_licenses": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "frozen_test": {
+      "type": "boolean"
+    },
+    "records": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sample_id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "vehicle_group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "template_group": {
+            "type": "string",
+            "minLength": 1
+          },
+          "split": {
+            "enum": [
+              "TRAIN",
+              "VALIDATION",
+              "TEST",
+              "REGRESSION"
+            ]
+          },
+          "serving_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "serving_digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          },
+          "label_private_ref": {
+            "type": "string",
+            "minLength": 1
+          },
+          "label_digest": {
+            "type": "string",
+            "pattern": "^[0-9a-f]{64}$"
+          }
+        },
+        "required": [
+          "sample_id",
+          "vehicle_group",
+          "template_group",
+          "split",
+          "serving_ref",
+          "serving_digest",
+          "label_private_ref",
+          "label_digest"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "dataset_id",
+    "version",
+    "seed",
+    "generator_version",
+    "source_licenses",
+    "frozen_test",
+    "records"
+  ],
+  "additionalProperties": false
+}

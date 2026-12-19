@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "model_release",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.2.1"
+    },
+    "model_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "artifact_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "dataset_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "config_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "code_version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "environment": {
+      "type": "string",
+      "minLength": 1
+    },
+    "seed": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "supported_classes": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "SCRATCH",
+          "DENT",
+          "CRACK",
+          "BREAKAGE",
+          "OTHER",
+          "UNKNOWN"
+        ]
+      }
+    },
+    "metrics": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "support": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "split": {
+            "enum": [
+              "VALIDATION",
+              "TEST",
+              "REGRESSION"
+            ]
+          },
+          "notes": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "name",
+          "value",
+          "support",
+          "split",
+          "notes"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "status": {
+      "enum": [
+        "CANDIDATE",
+        "APPROVED",
+        "REJECTED",
+        "RETIRED"
+      ]
+    },
+    "approval": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "approver": {
+              "type": "string",
+              "minLength": 1
+            },
+            "at": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "reason": {
+              "type": "string",
+              "minLength": 1
+            },
+            "regression_passed": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "approver",
+            "at",
+            "reason",
+            "regression_passed"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "previous_model_id": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "required": [
+    "schema_version",
+    "model_id",
+    "artifact_digest",
+    "dataset_digest",
+    "config_digest",
+    "code_version",
+    "environment",
+    "seed",
+    "supported_classes",
+    "metrics",
+    "limitations",
+    "status",
+    "approval",
+    "previous_model_id"
+  ],
+  "additionalProperties": false
+}

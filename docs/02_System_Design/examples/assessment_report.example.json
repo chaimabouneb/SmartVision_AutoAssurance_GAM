@@ -1,0 +1,231 @@
+{
+  "schema_version": "0.2.1",
+  "report_id": "R1",
+  "claim_id": "C-DEMO-01",
+  "run_id": "RUN1",
+  "snapshot_id": "SNAP1",
+  "revision": 1,
+  "previous_report_id": null,
+  "execution_status": "PARTIAL",
+  "execution_mode": "DETERMINISTIC",
+  "versions": {
+    "pipeline": "demo",
+    "code": "demo",
+    "model_profile": "example-only",
+    "model_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "policy_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+    "taxonomy": "v1"
+  },
+  "supported_classes": [
+    "DENT",
+    "SCRATCH",
+    "CRACK"
+  ],
+  "quality": [
+    {
+      "photo_id": "P-DEMO",
+      "region": null,
+      "task": "PERCEPTION",
+      "usability": "USABLE",
+      "score": 0.8,
+      "defects": [],
+      "derivative_ref": null,
+      "reasons": [
+        "example"
+      ]
+    }
+  ],
+  "identities": [
+    {
+      "inspection_id": "I-CURRENT",
+      "status": "UNKNOWN",
+      "evidence_refs": [
+        "P-DEMO"
+      ],
+      "excluded_photo_ids": [],
+      "reasons": [
+        "IDENTITY_UNVERIFIED"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "inspection_id": "I-CURRENT",
+      "part_id": "FRONT_LEFT_DOOR",
+      "status": "PARTIAL",
+      "visible_damage": "VISIBLE_DAMAGE",
+      "supported_classes": [
+        "DENT"
+      ],
+      "sensitivity_adequate": false,
+      "evidence_refs": [
+        "P-DEMO"
+      ]
+    }
+  ],
+  "observations": [
+    {
+      "observation_id": "O1",
+      "photo_id": "P-DEMO",
+      "part_id": "FRONT_LEFT_DOOR",
+      "damage_type": "DENT",
+      "bbox": [
+        0.2,
+        0.3,
+        0.4,
+        0.5
+      ],
+      "mask_ref": null,
+      "frame_id": "P-DEMO-oriented",
+      "confidence": 0.91,
+      "severity": "UNKNOWN",
+      "criticality": "UNKNOWN",
+      "evidence_refs": [
+        "P-DEMO"
+      ]
+    }
+  ],
+  "damage_states": [
+    {
+      "state_id": "D1",
+      "inspection_id": "I-CURRENT",
+      "part_id": "FRONT_LEFT_DOOR",
+      "observation_ids": [
+        "O1"
+      ],
+      "estimated_track_id": null,
+      "extent": null,
+      "severity": "UNKNOWN",
+      "ambiguous": false
+    }
+  ],
+  "view_comparisons": [],
+  "evolutions": [
+    {
+      "evolution_id": "E1",
+      "previous_state_ids": [],
+      "current_state_ids": [
+        "D1"
+      ],
+      "reference_inspection_id": null,
+      "pair_ids": [],
+      "candidate_state_ids": [],
+      "status": "INDETERMINATE",
+      "delta": null,
+      "tolerance": null,
+      "confidence": null,
+      "causality": "UNKNOWN",
+      "reasons": [
+        "NO_HISTORY",
+        "IDENTITY_UNVERIFIED"
+      ],
+      "evidence_refs": [
+        "P-DEMO"
+      ]
+    }
+  ],
+  "alerts": [],
+  "checks": [
+    {
+      "code": "PRIOR_DAMAGE_MATCH",
+      "status": "UNKNOWN",
+      "scope": "claim",
+      "reasons": [
+        "NO_HISTORY"
+      ]
+    }
+  ],
+  "external_risk": {
+    "availability": "MISSING",
+    "source": null,
+    "version": null,
+    "issued_at": null,
+    "score": null,
+    "scale_min": null,
+    "scale_max": null,
+    "indicators": []
+  },
+  "confidence": {
+    "components": [
+      {
+        "name": "QUALITY",
+        "value": 0.8,
+        "required": true,
+        "method": "illustrative",
+        "reasons": [
+          "example only"
+        ]
+      },
+      {
+        "name": "COVERAGE",
+        "value": 0.5,
+        "required": true,
+        "method": "illustrative",
+        "reasons": [
+          "example only"
+        ]
+      },
+      {
+        "name": "IDENTITY",
+        "value": null,
+        "required": true,
+        "method": "illustrative",
+        "reasons": [
+          "example only"
+        ]
+      },
+      {
+        "name": "PERCEPTION",
+        "value": 0.91,
+        "required": true,
+        "method": "illustrative",
+        "reasons": [
+          "example only"
+        ]
+      },
+      {
+        "name": "MATCHING",
+        "value": null,
+        "required": true,
+        "method": "illustrative",
+        "reasons": [
+          "example only"
+        ]
+      },
+      {
+        "name": "EVOLUTION",
+        "value": null,
+        "required": true,
+        "method": "illustrative",
+        "reasons": [
+          "example only"
+        ]
+      }
+    ],
+    "global_index": null,
+    "calibrated": false
+  },
+  "recommendation": "HUMAN_REVIEW",
+  "decision_reasons": [
+    "NO_HISTORY",
+    "IDENTITY_UNVERIFIED",
+    "RISK_MISSING"
+  ],
+  "blockers": [
+    "NO_HISTORY",
+    "IDENTITY_UNVERIFIED",
+    "RISK_MISSING"
+  ],
+  "recapture_regions": [],
+  "limits": [
+    "EXAMPLE_NOT_MEASURED",
+    "NO_HISTORY"
+  ],
+  "summary": {
+    "confirmed_state_count": 1,
+    "ambiguous_state_count": 0,
+    "non_evaluable_regions": 1
+  },
+  "artifact_refs": [],
+  "repair_recommendations": []
+}

@@ -1,0 +1,23 @@
+{
+  "schema_version": "0.2.1",
+  "dataset_id": "D-demo",
+  "version": "1",
+  "seed": 42,
+  "generator_version": "demo",
+  "source_licenses": [
+    "synthetic example only"
+  ],
+  "frozen_test": true,
+  "records": [
+    {
+      "sample_id": "S1",
+      "vehicle_group": "G1",
+      "template_group": "T1",
+      "split": "TRAIN",
+      "serving_ref": "serving/S1.json",
+      "serving_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "label_private_ref": "labels_private/S1.json",
+      "label_digest": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ]
+}

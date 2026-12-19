@@ -1,0 +1,78 @@
+{
+  "schema_version": "0.2.1",
+  "claim_id": "C-DEMO-01",
+  "vehicle": {
+    "vehicle_id": "V-DEMO-01",
+    "vin": null,
+    "plate": null,
+    "make": "Synthetic",
+    "model": "Template A",
+    "color": "silver"
+  },
+  "event": {
+    "start": "2026-12-10T12:00:00+01:00",
+    "end": "2026-12-10T12:00:00+01:00",
+    "trust": "DECLARED",
+    "source": "synthetic-form"
+  },
+  "declared_at": "2026-12-10T12:00:00+01:00",
+  "scenario": {
+    "text": "Choc latéral déclaré",
+    "impact_zone": "LEFT",
+    "event_kind": "COLLISION"
+  },
+  "policy_ref": null,
+  "current_inspection_ids": [
+    "I-CURRENT"
+  ],
+  "inspections": [
+    {
+      "inspection_id": "I-CURRENT",
+      "expected_vehicle_id": "V-DEMO-01",
+      "claim_id": "C-DEMO-01",
+      "event_type": "CURRENT_CLAIM",
+      "capture": {
+        "start": null,
+        "end": null,
+        "trust": "UNKNOWN",
+        "source": null
+      },
+      "photos": [
+        {
+          "photo_id": "P-DEMO",
+          "blob_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+          "received_at": "2026-12-10T12:00:00+01:00",
+          "capture": {
+            "start": null,
+            "end": null,
+            "trust": "UNKNOWN",
+            "source": null
+          },
+          "media_type": "image/png",
+          "width": 640,
+          "height": 480,
+          "declared_view": "LEFT"
+        }
+      ]
+    }
+  ],
+  "repairs": [],
+  "compensations": [],
+  "historical_reports": [],
+  "external_risk": {
+    "availability": "MISSING",
+    "source": null,
+    "version": null,
+    "issued_at": null,
+    "score": null,
+    "scale_min": null,
+    "scale_max": null,
+    "indicators": []
+  },
+  "source_availability": {
+    "history": "MISSING",
+    "repair": "MISSING",
+    "compensation": "MISSING"
+  },
+  "data_mode": "SYNTHETIC"
+}

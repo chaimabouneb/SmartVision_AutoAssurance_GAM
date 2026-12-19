@@ -1,0 +1,61 @@
+﻿family,variant,scenario,baseline_AC_or_EXT,sample_id,photo_records,physical_tracks,expected_temporal,test_intent,injections,fixture_scope
+SC-01,primary,"Clean vehicle, same region visible at T0/T2",38,94b98a50-bfcf-5696-afd9-3985bf18e2b9,12,0,,NO_VISIBLE_DAMAGE,,Schematic dossier fixture
+SC-02,primary,New distinct scratch after adequate clean reference,"04,16",55c1b464-e130-596e-a23d-3dd00277149e,12,1,NEW,NEW_NOT_CAUSALITY,,Schematic dossier fixture
+SC-03,primary,Same old damage unchanged,03,fa99ee90-5cfe-55e6-a648-8a4871821d53,12,1,PREEXISTING_STABLE,,,Schematic dossier fixture
+SC-04,primary,Same damage grows beyond uncertainty/tolerance,"01,41",65d59a14-6a09-5326-8d4c-37c16b94b88c,12,1,AGGRAVATED,HUMAN_REVIEW,,Schematic dossier fixture
+SC-05,primary,Same extent but verified crack becomes breakage,"40,44",be5d0986-0e9f-59c3-bbd7-118c12d195d3,12,1,AGGRAVATED,NATURE_WORSENING_CONDITIONAL,nature_change,Stage-only / simulated integration plus image fixture
+SC-06,primary,"Smaller same damage, no repair proof",20,d233c9b9-bb83-56a1-b257-ee3b6386b8fb,12,1,IMPROVED_OBSERVED,,,Schematic dossier fixture
+SC-07,primary,"Old damage gone, adequate current visibility",20,d55f68db-a479-5c68-8b69-2755cf954251,12,1,DISAPPEARANCE_OBSERVED,,,Schematic dossier fixture
+SC-08,primary,"Verified repair, coherent post-repair reference, later damage",05,b057129c-708c-57ea-aa8e-01a92dfbd255,16,2,REPAIRED; NEW,REPAIR_VERIFIED; POST_REPAIR_REFERENCE,repair,Schematic dossier fixture
+SC-09,primary,Compensation without repair evidence,"21,48",d6c0f194-2ed3-56c9-b13f-95f601e52271,12,1,PREEXISTING_STABLE,PAYMENT_NOT_REPAIR; ALREADY_COMPENSATED_CANDIDATE,payment,Schematic dossier fixture
+SC-10,primary,"No historical lot, current damage visible","02,60,65",cfdca2fb-4480-5853-ba37-02c43a521224,4,1,INDETERMINATE,PRESERVE_CURRENT,no_history,Schematic dossier fixture
+SC-11,primary,Missing historical region or class sensitivity,"02,27,38",79045c97-a4eb-5259-998a-7429aa197b23,10,1,INDETERMINATE,NOT_NEW_WITHOUT_COVERAGE,missing_prior_left,Schematic dossier fixture
+SC-12,primary,Two separate damages same part,17,f375119c-bcfa-5859-8f33-41e0ff527af1,12,2,AGGRAVATED; PREEXISTING_STABLE,DISTINCT_TRACKS,,Schematic dossier fixture
+SC-13,primary,Overlap/merge/split with ambiguous matching,23,b80f34a8-cdef-5053-880b-82c9f274162c,12,2,INDETERMINATE; INDETERMINATE,AMBIGUOUS_ASSOCIATION,overlap,Schematic dossier fixture
+SC-14,primary,Extent delta interval crosses threshold,19,31f1c9ad-af7f-5bed-874c-8d514cf4ce7b,12,1,INDETERMINATE,UNCERTAINTY_INTERVAL_CROSSES_TOLERANCE,near_threshold,Stage-only / simulated integration plus image fixture
+SC-15,primary,One physical damage observed in 3 views,"07,51",d515927a-bbba-54bc-90c0-1bf1785cd5b2,14,1,PREEXISTING_STABLE,ONE_TRACK_THREE_VIEWS,extra_front_views,Schematic dossier fixture
+SC-16,primary,Incompatible views / failed alignment,"18,45",53b8f799-0fc2-5e90-9e98-549e04501616,12,1,INDETERMINATE,NO_AFFIRMATIVE_COMPARISON,incompatible,Schematic dossier fixture
+SC-17,primary,Illumination/reflection mimics damage growth,"18,42,45",bd1fec74-8619-5bef-9a3f-02a65345dad5,12,1,PREEXISTING_STABLE,NO_FALSE_AGGRAVATION,glare,Schematic dossier fixture
+SC-17,control,Illumination/reflection mimics damage growth,"18,42,45",59ddcc57-3e94-597e-9aaa-562f3cf2e5ff,12,1,PREEXISTING_STABLE,NO_FALSE_AGGRAVATION,,Schematic dossier fixture
+SC-18,primary,Contradictory same-region views vs simple occlusion control,47,247eac20-3c33-5f0b-be89-6be51102df14,14,1,INDETERMINATE,MATERIAL_VIEW_CONTRADICTION_CANDIDATE,contradiction; extra_front_views,Schematic dossier fixture
+SC-18,control,Contradictory same-region views vs simple occlusion control,47,4520141e-e6e5-5edc-94e1-3fd25dd3ff0b,14,1,INDETERMINATE,OCCLUSION_NOT_CONTRADICTION,extra_front_views; occlude_front,Schematic dossier fixture
+SC-19,primary,Different VIN/plate or actual substituted vehicle,06,10339423-0e41-550c-91e2-6bba5f5038f0,12,1,INDETERMINATE,IDENTITY_MISMATCH; HUMAN_REVIEW,substitute,Schematic dossier fixture
+SC-19,control,Different VIN/plate or actual substituted vehicle,06,03f0d888-36d8-5a75-85d4-e9d7a05ebc01,12,1,NEW,IDENTITY_MATCH,,Schematic dossier fixture
+SC-20,primary,"Same make/model/color, unverifiable identity","22,50",ee117d6b-6ede-5452-8555-9b99e83d58a7,12,1,INDETERMINATE,IDENTITY_UNKNOWN; HUMAN_REVIEW,unknown_identity,Schematic dossier fixture
+SC-21,primary,Exact same photo across separate events,08,2494e11f-3b11-5ae3-9267-99f65e4f02f0,12,1,INDETERMINATE,DUPLICATE_EVIDENCE,exact_reuse,Schematic dossier fixture
+SC-22,primary,Similar cross-event image vs legitimate within-lot views,39,e4b9a5df-94d7-5601-85bd-2e3d9066d473,12,1,INDETERMINATE,CANDIDATE_CROSS_EVENT_SIMILARITY,similar_reuse,Schematic dossier fixture
+SC-22,control,Similar cross-event image vs legitimate within-lot views,39,d59586b8-ad6c-56bf-8757-f3b6be76bf07,14,1,PREEXISTING_STABLE,WITHIN_LOT_NOT_CROSS_EVENT,extra_front_views,Schematic dossier fixture
+SC-23,primary,Reuse in authorized other claim; inaccessible claim control,46,7278752c-7172-52ce-a86d-1e6ff06da543,12,1,INDETERMINATE,AUTHORIZED_DUPLICATE_ONLY,cross_reuse,Schematic dossier fixture
+SC-23,control,Reuse in authorized other claim; inaccessible claim control,46,45204881-0511-514c-b4fb-d0170c6b9518,12,1,NEW,NO_UNAUTHORIZED_DISCLOSURE,cross_denied,Stage-only / simulated integration plus image fixture
+SC-24,primary,Missing EXIF / conflicting date / reference after event,"09,37",468734dd-7788-5301-b951-c958851e76d7,12,1,INDETERMINATE,INVALID_REFERENCE_EXCLUDED,chronology,Schematic dossier fixture
+SC-24,control,Missing EXIF / conflicting date / reference after event,"09,37",5253593d-e81f-5349-b9d3-7ddd377c7846,12,1,INDETERMINATE,UNKNOWN_CHRONOLOGY,missing_time,Schematic dossier fixture
+SC-25,primary,Declared rear impact vs front-only evidence; no scenario control,24,ab35e65c-cfd3-5e0d-a61b-4d7409366956,12,1,NEW,SCENARIO_INCONSISTENCY_CANDIDATE,scenario_conflict,Schematic dossier fixture
+SC-25,control,Declared rear impact vs front-only evidence; no scenario control,24,81edc42f-9753-590e-856f-ed97359fcc3d,12,1,NEW,SCENARIO_UNKNOWN,missing_scenario,Schematic dossier fixture
+SC-26,primary,"Blur/night partially recoverable; rain, glare, occlusion","14,42",1ea4bac5-7436-55ac-b0f2-04fe6f1f7276,12,2,PREEXISTING_STABLE; INDETERMINATE,LOCAL_USABILITY; PRESERVE_VALID,occlude_right; weather,Schematic dossier fixture
+SC-26,control,"Blur/night partially recoverable; rain, glare, occlusion","14,42",a9da636b-55ce-5c1a-a98c-20490234442d,12,1,PREEXISTING_STABLE,CLEAR_CONTROL,,Schematic dossier fixture
+SC-27,primary,"Current lot unusable, recapture available","10,26",244f2a85-8112-5236-ab06-cf1f66efb9d1,12,1,INDETERMINATE,RECAPTURE_IF_NO_BLOCKER,unusable,Schematic dossier fixture
+SC-28,primary,One corrupt photo among valid,15,f92c28da-37ac-511e-8efc-f713f32393aa,12,1,NEW,PARTIAL_KEEP_VALID,corrupt,Stage-only / simulated integration plus image fixture
+SC-29,primary,"Thin/rare scratch, crack, breakage; cosmetic artefact negatives","16,43,57,62",f779247e-0466-527d-9f8d-9c64c8cd01ef,12,3,NEW; NEW; NEW,THIN_RARE_RECALL; ARTIFACT_NEGATIVE,cosmetic_artifact,Schematic dossier fixture
+SC-30,primary,"Same extent, different nature/zone criticality",44,8b88588b-e1ed-5ca4-9e8e-afed540b9efb,12,2,NEW; NEW,NATURE_AND_CRITICALITY_SEPARATE,,Schematic dossier fixture
+SC-31,primary,High external risk with high visual confidence; missing risk control,"11,25,50",292c5666-8509-54dd-946d-b91a5a2ae91d,12,1,PREEXISTING_STABLE,HUMAN_REVIEW,risk_high,Schematic dossier fixture
+SC-31,control,High external risk with high visual confidence; missing risk control,"11,25,50",89aae00b-2807-5ea4-be7f-582d09d38767,12,1,PREEXISTING_STABLE,RISK_MISSING_NOT_ZERO,,Schematic dossier fixture
+SC-32,primary,"All mandatory evidence reliable, low risk, stable/simple",25,cc21a788-ec63-55c8-a1b7-b8e1850d8567,12,1,PREEXISTING_STABLE,PREVALIDATION_CONDITIONAL,risk_low,Schematic dossier fixture
+SC-33,primary,"Missing contract, historical PV/CSV malformed and operation recommended","49,53,60",058205a6-a75c-5389-84ce-cd4811fbfd25,12,1,PREEXISTING_STABLE,UNKNOWN_FIELDS; RECOMMENDATION_NOT_REPAIR,bad_documents,Schematic dossier fixture
+SC-34,primary,Realistic synthetic negative and manipulation fixture,29,d44ece4b-f0a2-503f-9991-e0171884497a,12,1,NEW,MANIPULATION_NOT_SUPPORTED_OR_CANDIDATE,edit,Stage-only / simulated integration plus image fixture
+SC-34,control,Realistic synthetic negative and manipulation fixture,29,4b992949-b956-57d9-96e3-b0ad44b516bf,12,1,NEW,NO_MANIPULATION_ASSERTION,,Schematic dossier fixture
+SC-35,primary,"Multi-zone findings, missing coverage, part map and comparison","12,51,65",428a1d0b-3636-5571-be2d-73b5b52f815c,12,3,AGGRAVATED; NEW; INDETERMINATE,TRACEABLE_REPORT; UNKNOWN_EXPLICIT,occlude_right,Schematic dossier fixture
+SC-36,primary,Independent template/color/device/weather stress,"34,62,63",94c968a5-9d36-536e-834c-74e62d70d4c5,12,1,AGGRAVATED,STRATIFIED_SYNTHETIC_ONLY,stress,Schematic dossier fixture
+SC-36,control,Independent template/color/device/weather stress,"34,62,63",5a0c640d-5ac4-5676-b825-90f3da41e573,12,1,AGGRAVATED,STRESS_CONTROL,,Schematic dossier fixture
+HD-01,primary,"Cosmetic scratch, adequate view","EXT-HD-01,07",b43c3bc0-0658-5dc2-aef6-8a901e63b38a,12,1,NEW,NO_CLEARANCE,,Schematic dossier fixture
+HD-02,primary,"Minor exterior, actual simulated concealed defect","EXT-HD-03,07",d68e79a8-4c0a-5857-9456-bc734db841a9,12,1,NEW,NO_CLEARANCE,,Schematic dossier fixture
+HD-03,primary,Significant frontal deformation with cooling/structure candidates,EXT-HD-01–05,e70d3819-8fb5-55ee-98cd-d44de559bb21,12,1,NEW,INSPECT; HUMAN_REVIEW,,Schematic dossier fixture
+HD-04,primary,Lateral intrusion signs,EXT-HD-01–05,92f8e5a4-8940-5517-93f1-f25390f8387e,12,1,NEW,INSPECT; HUMAN_REVIEW,,Schematic dossier fixture
+HD-05,primary,Rear deformation,EXT-HD-01–05,ba394eec-de37-5e38-afa0-f7fb97f52c5f,12,1,NEW,INSPECT,,Schematic dossier fixture
+HD-06,primary,"Wheel impact, suspected steering/suspension",EXT-HD-01–05,314d2f60-0d9d-5e50-b135-370107fce6a4,12,1,NEW,HUMAN_REVIEW,,Schematic dossier fixture
+HD-07,primary,"Multiple zones, same component referenced twice","EXT-HD-02,03,05",82afd013-2ca6-5df5-ad34-c99497d51379,14,2,NEW; NEW,DEDUP_COMPONENT_EVIDENCE,extra_front_views,Schematic dossier fixture
+HD-08,primary,Poor visibility or wrong/unknown identity,"EXT-HD-03,07",fee0880b-acb9-5eda-a74f-2e3349e0c20b,12,1,INDETERMINATE,UNKNOWN_NOT_LOW,unusable,Schematic dossier fixture
+HD-08,control,Poor visibility or wrong/unknown identity,"EXT-HD-03,07",9ca7b417-5109-5d57-b7b9-dbb17d87fa9c,12,1,INDETERMINATE,UNKNOWN_IDENTITY,unknown_identity,Schematic dossier fixture
+HD-09,primary,"Old severe damage, unknown repair","EXT-HD-01,03,07",edd1189e-e4d8-5526-a03a-41ac12b33586,12,1,PREEXISTING_STABLE,NO_CURRENT_EVENT_ATTRIBUTION,,Schematic dossier fixture
+HD-10,primary,"Severe exterior, simulated internal component intact","EXT-HD-03,06",90ae9e82-efa7-574c-b1ca-d3f5bdb6bb27,12,1,NEW,POSSIBLE_ALERT_VALID; DISMISS_AFTER_INSPECTION,,Schematic dossier fixture
+HD-11,primary,Missing vehicle topology / absent component,"EXT-HD-02,03",33211c35-511a-5151-8e0f-afc8647cd821,12,1,NEW,GENERIC_ZONE; ABSENT_EXCLUDED,topology_missing,Schematic dossier fixture
+HD-12,primary,"Independent inspection confirms, dismisses or is inconclusive",EXT-HD-06,66acd143-de90-518d-9ba8-f5833024eb74,12,1,NEW,PRESERVE_ALERT_AND_REVIEW,expert_followup,Stage-only / simulated integration plus image fixture

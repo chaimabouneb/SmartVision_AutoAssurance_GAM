@@ -1,0 +1,16 @@
+{
+  "seed": 42,
+  "color_rgb": [100, 142, 170],
+  "color_name": "blue-grey",
+  "tracks": [
+    {"key":"stable", "part_id":"REAR_BUMPER", "damage_type":"SCRATCH", "center":[0.24,0.57], "states":[{"radius":[0.12,0.10],"severity":"S1"},{"radius":[0.12,0.10],"severity":"S1"},{"radius":[0.12,0.10],"severity":"S1"}], "expected":"PREEXISTING_STABLE"},
+    {"key":"worse", "part_id":"FRONT_LEFT_DOOR", "damage_type":"DENT", "center":[0.48,0.58], "states":[null,{"radius":[0.13,0.14],"severity":"S1"},{"radius":[0.36,0.35],"severity":"S2"}], "expected":"AGGRAVATED"},
+    {"key":"new", "part_id":"FRONT_BUMPER", "damage_type":"DENT", "center":[0.22,0.54], "states":[null,null,{"radius":[0.18,0.35],"severity":"S3"}], "expected":"NEW"},
+    {"key":"occluded", "part_id":"FRONT_RIGHT_DOOR", "damage_type":"SCRATCH", "center":[0.5,0.62], "states":[{"radius":[0.24,0.10],"severity":"S1"},{"radius":[0.24,0.10],"severity":"S1"},{"radius":[0.24,0.10],"severity":"S1"}], "expected":"INDETERMINATE"}
+  ],
+  "occlusion": {"time_index":2,"part_id":"FRONT_RIGHT_DOOR"},
+  "hidden_truth": [
+    {"zone":"FRONT","component":"RADIATOR","presence":"PRESENT","simulated_damage":true,"simulated_severity":"S2","expected_indication":"POSSIBLE_OR_HIGH","expected_review":true},
+    {"zone":"FRONT","component":"FRONT_STRUCTURAL_RAILS","presence":"PRESENT","simulated_damage":false,"simulated_severity":null,"expected_indication":"POSSIBLE_OR_HIGH","expected_review":true}
+  ]
+}

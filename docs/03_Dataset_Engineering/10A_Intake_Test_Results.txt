@@ -1,0 +1,14 @@
+test_bad_yolo_and_unlabeled (test_external_intake.TestExternalIntake.test_bad_yolo_and_unlabeled) ... ok
+test_coco (test_external_intake.TestExternalIntake.test_coco) ... ok
+test_duplicates_and_corrupt (test_external_intake.TestExternalIntake.test_duplicates_and_corrupt) ... ok
+test_hash_tamper (test_external_intake.TestExternalIntake.test_hash_tamper) ... ok
+test_license_gate (test_external_intake.TestExternalIntake.test_license_gate) ... ok
+test_supervisely_mixed_not_both (test_external_intake.TestExternalIntake.test_supervisely_mixed_not_both) ... ok
+test_yolo_two_tasks (test_external_intake.TestExternalIntake.test_yolo_two_tasks) ... ok
+test_zip_import_no_overwrite (test_external_intake.TestExternalIntake.test_zip_import_no_overwrite) ... ok
+test_zip_traversal (test_external_intake.TestExternalIntake.test_zip_traversal) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.063s
+
+OK

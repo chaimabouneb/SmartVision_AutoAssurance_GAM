@@ -1,0 +1,2 @@
+report_id,claim_id,vehicle_id,part_code,damage_type,severity,extent,extent_unit,repair_operation,labor_hours,labor_rate,part_cost,currency,expert_validated,source_ref
+RP-DEMO,C-DEMO-01,V-DEMO-01,FRONT_LEFT_DOOR,DENT,S2,,,,,,,,false,synthetic-report

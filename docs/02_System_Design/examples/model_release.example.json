@@ -1,0 +1,20 @@
+{
+  "schema_version": "0.2.1",
+  "model_id": "M-candidate",
+  "artifact_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "dataset_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "config_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+  "code_version": "demo",
+  "environment": "example",
+  "seed": 42,
+  "supported_classes": [
+    "DENT"
+  ],
+  "metrics": [],
+  "limitations": [
+    "no actual training"
+  ],
+  "status": "CANDIDATE",
+  "approval": null,
+  "previous_model_id": null
+}

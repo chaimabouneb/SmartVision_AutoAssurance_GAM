@@ -1,0 +1,36 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE vehicle(id TEXT PRIMARY KEY, data_json TEXT NOT NULL CHECK(json_valid(data_json)));
+CREATE TABLE claim(id TEXT PRIMARY KEY, vehicle_id TEXT NOT NULL REFERENCES vehicle(id), data_json TEXT NOT NULL CHECK(json_valid(data_json)));
+CREATE INDEX claim_vehicle ON claim(vehicle_id);
+CREATE TABLE claim_access(principal_id TEXT NOT NULL, claim_id TEXT NOT NULL REFERENCES claim(id), role TEXT NOT NULL CHECK(role IN ('HANDLER','EXPERT','FRAUD','ADMIN')), PRIMARY KEY(principal_id,claim_id));
+CREATE TABLE inspection(id TEXT PRIMARY KEY, vehicle_id TEXT NOT NULL REFERENCES vehicle(id), claim_id TEXT REFERENCES claim(id), data_json TEXT NOT NULL CHECK(json_valid(data_json)));
+CREATE INDEX inspection_vehicle ON inspection(vehicle_id);
+CREATE TABLE blob(sha256 TEXT PRIMARY KEY CHECK(length(sha256)=64), size_bytes INTEGER NOT NULL CHECK(size_bytes>=0), media_type TEXT NOT NULL);
+CREATE TABLE photo(id TEXT PRIMARY KEY, inspection_id TEXT NOT NULL REFERENCES inspection(id), blob_sha256 TEXT NOT NULL REFERENCES blob(sha256), data_json TEXT NOT NULL CHECK(json_valid(data_json)));
+CREATE INDEX photo_hash ON photo(blob_sha256);
+CREATE TABLE artifact(id TEXT PRIMARY KEY, photo_id TEXT REFERENCES photo(id), blob_sha256 TEXT NOT NULL REFERENCES blob(sha256), purpose TEXT NOT NULL, data_json TEXT NOT NULL CHECK(json_valid(data_json)));
+CREATE TABLE snapshot(id TEXT PRIMARY KEY, claim_id TEXT NOT NULL REFERENCES claim(id), digest TEXT NOT NULL CHECK(length(digest)=64), payload_json TEXT NOT NULL CHECK(json_valid(payload_json)), UNIQUE(claim_id,digest));
+CREATE TABLE snapshot_photo(snapshot_id TEXT NOT NULL REFERENCES snapshot(id), photo_id TEXT NOT NULL REFERENCES photo(id), PRIMARY KEY(snapshot_id,photo_id));
+CREATE TABLE dataset_manifest(id TEXT PRIMARY KEY, digest TEXT NOT NULL UNIQUE, payload_json TEXT NOT NULL CHECK(json_valid(payload_json)));
+CREATE TABLE model_release(id TEXT PRIMARY KEY, artifact_sha256 TEXT NOT NULL REFERENCES blob(sha256), dataset_id TEXT REFERENCES dataset_manifest(id), status TEXT NOT NULL CHECK(status IN ('CANDIDATE','APPROVED','REJECTED','RETIRED')), payload_json TEXT NOT NULL CHECK(json_valid(payload_json)));
+CREATE TABLE active_profile(profile_id TEXT PRIMARY KEY, model_id TEXT NOT NULL REFERENCES model_release(id));
+CREATE TRIGGER active_approved_insert BEFORE INSERT ON active_profile WHEN (SELECT status FROM model_release WHERE id=NEW.model_id)!='APPROVED' BEGIN SELECT RAISE(ABORT,'model not approved'); END;
+CREATE TRIGGER active_approved_update BEFORE UPDATE ON active_profile WHEN (SELECT status FROM model_release WHERE id=NEW.model_id)!='APPROVED' BEGIN SELECT RAISE(ABORT,'model not approved'); END;
+CREATE TRIGGER protect_active_status BEFORE UPDATE OF status ON model_release WHEN NEW.status!='APPROVED' AND EXISTS(SELECT 1 FROM active_profile WHERE model_id=OLD.id) BEGIN SELECT RAISE(ABORT,'cannot retire active model'); END;
+CREATE TABLE run(id TEXT PRIMARY KEY, snapshot_id TEXT NOT NULL REFERENCES snapshot(id), model_id TEXT NOT NULL REFERENCES model_release(id), idempotency_key TEXT NOT NULL UNIQUE, versions_json TEXT NOT NULL CHECK(json_valid(versions_json)), status TEXT NOT NULL CHECK(status IN ('QUEUED','RUNNING','COMPLETED','PARTIAL','FAILED')), attempt INTEGER NOT NULL DEFAULT 0 CHECK(attempt>=0), lease_until TEXT, fence_token TEXT, created_at TEXT NOT NULL, error_json TEXT CHECK(error_json IS NULL OR json_valid(error_json)));
+CREATE INDEX run_queue ON run(status,created_at);
+CREATE TABLE stage_result(id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES run(id), stage_id TEXT NOT NULL, attempt INTEGER NOT NULL CHECK(attempt>=1), input_digest TEXT NOT NULL, payload_json TEXT NOT NULL CHECK(json_valid(payload_json)), UNIQUE(run_id,stage_id,attempt));
+CREATE TABLE report(id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES run(id), revision INTEGER NOT NULL CHECK(revision>=1), previous_report_id TEXT REFERENCES report(id), payload_json TEXT NOT NULL CHECK(json_valid(payload_json)), UNIQUE(run_id,revision));
+CREATE TABLE review(id TEXT PRIMARY KEY, base_report_id TEXT NOT NULL REFERENCES report(id), new_report_id TEXT NOT NULL UNIQUE REFERENCES report(id), actor TEXT NOT NULL, reason TEXT NOT NULL CHECK(length(reason)>0), created_at TEXT NOT NULL, payload_json TEXT NOT NULL CHECK(json_valid(payload_json)));
+CREATE TABLE annotation(id TEXT PRIMARY KEY, review_id TEXT NOT NULL REFERENCES review(id), status TEXT NOT NULL CHECK(status IN ('CANDIDATE','VALIDATED','REJECTED')), version INTEGER NOT NULL CHECK(version>=1), validator TEXT, payload_json TEXT NOT NULL CHECK(json_valid(payload_json)), CHECK(status='CANDIDATE' OR validator IS NOT NULL));
+CREATE TABLE audit_event(id TEXT PRIMARY KEY, actor TEXT NOT NULL, action TEXT NOT NULL, entity_id TEXT NOT NULL, created_at TEXT NOT NULL, trace_id TEXT NOT NULL, payload_json TEXT NOT NULL CHECK(json_valid(payload_json)));
+CREATE TRIGGER immutable_blob_update BEFORE UPDATE ON blob BEGIN SELECT RAISE(ABORT,'immutable blob'); END;
+CREATE TRIGGER immutable_photo_update BEFORE UPDATE ON photo BEGIN SELECT RAISE(ABORT,'immutable photo'); END;
+CREATE TRIGGER immutable_snapshot_update BEFORE UPDATE ON snapshot BEGIN SELECT RAISE(ABORT,'immutable snapshot'); END;
+CREATE TRIGGER immutable_report_update BEFORE UPDATE ON report BEGIN SELECT RAISE(ABORT,'immutable report'); END;
+CREATE TRIGGER immutable_report_delete BEFORE DELETE ON report BEGIN SELECT RAISE(ABORT,'immutable report'); END;
+CREATE TRIGGER immutable_stage_update BEFORE UPDATE ON stage_result BEGIN SELECT RAISE(ABORT,'immutable checkpoint'); END;
+CREATE TRIGGER immutable_audit_update BEFORE UPDATE ON audit_event BEGIN SELECT RAISE(ABORT,'append only'); END;
+CREATE TRIGGER immutable_audit_delete BEFORE DELETE ON audit_event BEGIN SELECT RAISE(ABORT,'append only'); END;
+-- Logical constraints (scope, chronology, exact snapshot membership, same-run report lineage,
+-- stale review CAS, fencing, validated label provenance, model release evidence) enforced by application transaction.
